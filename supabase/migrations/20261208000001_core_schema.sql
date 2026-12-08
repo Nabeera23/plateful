@@ -45,6 +45,7 @@ create type public.delivery_status as enum (
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
+set search_path = ''
 as $$
 begin
   new.updated_at = now();
@@ -275,6 +276,7 @@ create table public.deliveries (
 
 create index deliveries_rider_status_idx on public.deliveries (rider_id, status);
 create index deliveries_status_idx on public.deliveries (status);
+create index deliveries_order_idx on public.deliveries (order_id);
 
 create trigger deliveries_updated_at
   before update on public.deliveries
@@ -296,6 +298,7 @@ create table public.delivery_events (
 
 create index delivery_events_delivery_idx on public.delivery_events (delivery_id, created_at);
 create index delivery_events_rider_idx on public.delivery_events (rider_id, created_at desc);
+create index delivery_events_actor_idx on public.delivery_events (actor_id);
 
 -- Create the delivery automatically whenever an order is created.
 create or replace function public.create_delivery_for_order()
