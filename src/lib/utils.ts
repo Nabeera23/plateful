@@ -66,6 +66,7 @@ export function friendlyDbError(error: { message?: string; code?: string } | nul
     "This delivery can no longer be accepted",
     "Only new assignments can be declined",
     "Finish your active delivery before going offline",
+    "The kitchen has not marked this order ready yet",
     "Only riders can do this",
     "You must be signed in",
   ];

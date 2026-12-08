@@ -88,10 +88,10 @@ plateful/
 **Why:** the app expects specific tables, security rules and functions. They are written as SQL files in `supabase/migrations`.
 
 1. In Supabase, open **SQL Editor** in the left menu and click **New query**.
-2. Open `supabase/migrations/20261208000001_core_schema.sql` in your editor, copy **all** of it, paste it into the SQL editor and click **Run**. You should see "Success. No rows returned".
-3. Make another new query. Do the same with `supabase/migrations/20261208000002_storage_and_realtime.sql`.
+2. Open the first file in `supabase/migrations` in your editor, copy **all** of it, paste it into the SQL editor and click **Run**. You should see "Success. No rows returned".
+3. Repeat for each file, **in filename order** (0001, 0002, 0003, 0004, 0005), one new query each.
 
-Run them **in that order**, once each. Running a file twice gives "already exists" errors, which are harmless but mean it was already done.
+Running a file twice gives "already exists" errors, which are harmless but mean it was already done. What each file does is explained in `docs/DATABASE.md`.
 
 > Later, when you are comfortable, you can use the Supabase CLI instead (`npx supabase link` then `npx supabase db push`). It runs these same files.
 
@@ -268,7 +268,8 @@ The Customer module, for example, will need an insert policy on `orders` (custom
 | Seed says `Invalid API key` | Check you copied the full keys with no spaces. |
 | Seed fails at "sign in" with "Email not confirmed" | The seed confirms its own users, so this means the users existed before. Delete them under Authentication, Users and rerun. |
 | Sign up shows "Check your email" but no email arrives | Supabase's built in email service is rate limited. For development, turn off Confirm email (Part 4.3). For production, add your own SMTP under Authentication, Emails. |
-| Profile photo upload fails | The second migration (storage) did not run. Repeat Part 4.1, step 3. |
+| Profile photo upload fails | The storage migration (0002) did not run. Repeat Part 4.1. |
+| A chef's meals do not show for customers | New chefs start as pending. Approve them (see `docs/DATABASE.md`, last section). |
 | New assignments do not appear live | The second migration also enables Realtime. Otherwise refresh the page; the data is still correct. |
 | `npm run build` complains about `<Suspense>` | A component reads cookies, params or the URL outside a Suspense boundary. Wrap it like the existing pages do. |
 

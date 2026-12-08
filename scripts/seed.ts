@@ -100,18 +100,28 @@ async function main() {
     if (error) fail("promote admin", error);
   }
 
-  step("Setting up the chef's kitchen and the rider's vehicle");
+  step("Approving the demo chef and setting up the rider's vehicle");
   {
+    // Development shortcut: approve the demo chef directly. Real chefs are
+    // approved by an admin (admin_set_chef_approval) once the Admin module exists.
     const { error } = await admin
       .from("chef_profiles")
       .update({
         kitchen_name: "Hina's Home Kitchen",
-        pickup_address: "House 12, Block D, Gulberg III, Lahore",
-        pickup_lat: 31.5126,
-        pickup_lng: 74.3456,
+        bio: "Lahori home cooking: slow cooked karahi, daal and fresh rotis.",
+        cuisines: ["Pakistani", "Mughlai"],
+        service_area: "Gulberg, DHA, Johar Town",
+        approval_status: "approved",
+        approved_at: new Date().toISOString(),
       })
       .eq("chef_id", ids.chef);
     if (error) fail("chef profile", error);
+
+    const { error: pickupError } = await admin
+      .from("chef_pickup_locations")
+      .update({ address: "House 12, Block D, Gulberg III, Lahore", lat: 31.5126, lng: 74.3456 })
+      .eq("chef_id", ids.chef);
+    if (pickupError) fail("chef pickup location", pickupError);
 
     const { error: riderError } = await admin
       .from("rider_profiles")

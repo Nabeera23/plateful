@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ChefHat } from "lucide-react";
 import { OrderStatusBadge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { FormMessage } from "@/components/ui/form";
 import { EmptyState, PageHeader } from "@/components/ui/misc";
 import { requireRole } from "@/lib/auth/dal";
 import { createClient } from "@/lib/supabase/server";
@@ -13,16 +14,26 @@ export const metadata: Metadata = { title: "Kitchen" };
 export default async function ChefPage() {
   const user = await requireRole("chef");
   const supabase = await createClient();
-  const { data: orders } = await supabase
+  const [{ data: chef }, { data: orders }] = await Promise.all([
+    supabase.from("chef_profiles").select("approval_status, approval_note").eq("chef_id", user.id).maybeSingle(),
+    supabase
     .from("orders")
     .select("id, order_number, status, created_at, contact_name")
     .eq("chef_id", user.id)
     .order("created_at", { ascending: false })
-    .limit(20);
+    .limit(20),
+  ]);
 
   return (
     <div className="flex flex-col gap-5">
       <PageHeader title={`Welcome, ${firstName(user.fullName)}`} subtitle="Your kitchen's orders." />
+      {chef && chef.approval_status !== "approved" ? (
+        <FormMessage tone={chef.approval_status === "rejected" ? "error" : "success"}>
+          {chef.approval_status === "pending"
+            ? "Your kitchen is waiting for approval. Customers will see your profile and meals once Plateful approves it."
+            : `Your kitchen was not approved.${chef.approval_note ? ` Note: ${chef.approval_note}` : ""}`}
+        </FormMessage>
+      ) : null}
       {orders && orders.length > 0 ? (
         <Card>
           <ul className="divide-y divide-cream-200">
