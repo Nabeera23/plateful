@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* =====================================================================
+   Plateful design tokens
+   Every colour, font, radius and shadow used in the app is defined here.
+   Tailwind turns each token into classes, e.g. --color-sage-400 gives
+   bg-sage-400, text-sage-400, border-sage-400.
+   ===================================================================== */
+@theme {
+  /* Brand: Sage Green (#A3B18A) */
+  --color-sage-50: #f4f6ef;
+  --color-sage-100: #e8ecdf;
+  --color-sage-200: #d3dbc5;
+  --color-sage-300: #bcc8a8;
+  --color-sage-400: #a3b18a;
+  --color-sage-500: #8a9a70;
+  --color-sage-600: #6f7e58;
+  --color-sage-700: #586446;
+
+  /* Brand: Dark Green (#344E41) */
+  --color-forest-500: #5b7a69;
+  --color-forest-600: #466453;
+  --color-forest-700: #344e41;
+  --color-forest-800: #2a4035;
+  --color-forest-900: #1f3028;
+
+  /* Brand: Cream (#F7F4E9) and warm off whites */
+  --color-cream-50: #fcfbf7;
+  --color-cream-100: #f7f4e9;
+  --color-cream-200: #efe9d6;
+  --color-cream-300: #e2d9bd;
+
+  /* Text: dark charcoal and softer greys */
+  --color-ink-900: #262624;
+  --color-ink-700: #45443f;
+  --color-ink-500: #74726a;
+  --color-ink-400: #9a978c;
+  --color-ink-200: #d9d6cc;
+
+  /* Status colours (warm, muted to match the brand) */
+  --color-honey-100: #fbf0d4;
+  --color-honey-600: #a8741a;
+  --color-sky-100: #e3eef3;
+  --color-sky-600: #3d6f86;
+  --color-clay-100: #f7e3dc;
+  --color-clay-600: #b0513a;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+
+  /* Shape and depth */
+  --radius-card: 1.25rem;
+  --shadow-soft: 0 1px 2px rgb(52 78 65 / 0.04), 0 6px 20px rgb(52 78 65 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(52 78 65 / 0.06), 0 12px 32px rgb(52 78 65 / 0.1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    background-color: var(--color-cream-50);
+    color: var(--color-ink-900);
+    -webkit-tap-highlight-color: transparent;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    color: var(--color-forest-800);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-sage-400);
+    outline-offset: 2px;
+  }
+
+  dialog::backdrop {
+    background: rgb(31 48 40 / 0.45);
+    backdrop-filter: blur(2px);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Leave room for the phone's home indicator under the bottom nav. */
+@utility pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
 }

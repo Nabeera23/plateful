@@ -1,69 +1,53 @@
-import Image from "next/image";
+import { Bike, ChefHat, HeartHandshake, Salad } from "lucide-react";
+import { Logo } from "@/components/brand/logo";
+import { ButtonLink } from "@/components/ui/button";
+
+const roles = [
+  { icon: Salad, title: "Customers", body: "Subscribe to homemade meals from chefs near you." },
+  { icon: ChefHat, title: "Home chefs", body: "Cook from your kitchen and grow a loyal following." },
+  { icon: Bike, title: "Riders", body: "Deliver warm meals across the city on your schedule." },
+  { icon: HeartHandshake, title: "Community", body: "Share surplus meals with NGOs that need them." },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="mx-auto flex min-h-dvh max-w-5xl flex-col px-5 py-6">
+      <header className="flex items-center justify-between">
+        <Logo />
+        <ButtonLink href="/login" variant="ghost" size="sm">
+          Sign in
+        </ButtonLink>
+      </header>
+
+      <section className="flex flex-1 flex-col justify-center gap-8 py-14">
+        <p className="w-fit rounded-full bg-sage-100 px-3 py-1 text-sm font-semibold text-forest-700">
+          Homemade, delivered
+        </p>
+        <h1 className="max-w-2xl text-5xl leading-[1.05] font-semibold md:text-6xl">
+          Real home cooking, on your table every day.
+        </h1>
+        <p className="max-w-xl text-lg text-ink-500">
+          Plateful connects you with home chefs in your neighbourhood through simple meal subscriptions.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <ButtonLink href="/signup" size="lg">
+            Create an account
+          </ButtonLink>
+          <ButtonLink href="/login" variant="outline" size="lg">
+            Sign in
+          </ButtonLink>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="grid gap-3 pb-8 sm:grid-cols-2 lg:grid-cols-4">
+        {roles.map(({ icon: Icon, title, body }) => (
+          <div key={title} className="rounded-card border border-cream-200 bg-white p-5 shadow-soft">
+            <Icon className="size-6 text-sage-600" />
+            <h2 className="mt-3 text-lg font-semibold">{title}</h2>
+            <p className="mt-1 text-sm text-ink-500">{body}</p>
+          </div>
+        ))}
+      </section>
+    </main>
   );
 }

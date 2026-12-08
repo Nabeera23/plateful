@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Next.js 16 defaults: pages render a static shell instantly and stream
+  // user specific parts (inside <Suspense>) on each request.
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -10,6 +11,12 @@ const nextConfig: NextConfig = {
         loaders: ["@tailwindcss/turbopack"],
         as: "*.css",
       },
+    },
+  },
+  experimental: {
+    serverActions: {
+      // Profile photos can be up to 2 MB.
+      bodySizeLimit: "3mb",
     },
   },
 };
