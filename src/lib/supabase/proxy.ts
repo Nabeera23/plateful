@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { getSupabaseEnv } from "@/lib/env";
+import { getSupabaseEnv, hasSupabaseEnv } from "@/lib/env";
 import { PROTECTED_PREFIXES } from "@/lib/auth/roles";
 import type { Database } from "@/types/database";
 
@@ -14,6 +14,23 @@ import type { Database } from "@/types/database";
  * src/lib/auth/dal.ts, close to the data.
  */
 export async function updateSession(request: NextRequest) {
+  // Not connected to Supabase yet: show the setup notice instead of crashing.
+  if (!hasSupabaseEnv()) {
+    const { pathname } = request.nextUrl;
+    const needsDatabase =
+      pathname === "/login" ||
+      pathname === "/signup" ||
+      pathname.startsWith("/auth/") ||
+      PROTECTED_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+    if (needsDatabase) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/setup-required";
+      url.search = "";
+      return NextResponse.rewrite(url);
+    }
+    return NextResponse.next({ request });
+  }
+
   let response = NextResponse.next({ request });
   const { url, key } = getSupabaseEnv();
 
